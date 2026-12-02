@@ -1,0 +1,381 @@
+{
+  "schema_version": 2,
+  "slug": "zenml",
+  "milestones": {
+    "PoC": {
+      "description": "## Objective\n\nEstablish the 0.99.0 oracle, prove R2 and durable admission, and test D1’s transaction model independently.\n\n## Exit gate\n\nA stock run yields a replayable versioned transcript. Real R2 and a hosted D1 fixture pass the blocking probes or each failed seam has a recorded fallback. Duplicate admissions have one durable intent after a restart. No D1 workspace compatibility is claimed."
+    },
+    "Prototype": {
+      "description": "## Objective\n\nDeliver an installable ZenML Cloudflare stack that uses the stock metadata server.\n\n## Exit gate\n\nThe pinned CLI completes two runs on the Cloudflare stack. A cache hit, authorized logs and lineage are visible in the pinned dashboard. A lost callback and a stop race converge within 120 seconds in the staging fixture."
+    },
+    "MVP": {
+      "description": "## Objective\n\nQualify a standalone D1 authority for a disposable workspace with the same pinned SDK and runner.\n\n## Exit gate\n\nAll MVP parity cases pass against the stock oracle. Failure injection preserves one logical outcome and detects invalid transitions or missing references. Hosted D1 meets the agreed contention envelope, or the stock database remains the release authority."
+    },
+    "Production": {
+      "description": "## Objective\n\nQualify the hybrid release and establish a separate go/no-go for any D1 canary.\n\n## Exit gate\n\nHybrid promotion requires a clean install, successful rollback and operational alarms. A D1 canary is eligible only after capacity, a fenced import and restore, recovery objectives and operator approval. Without those, production remains hybrid."
+    }
+  },
+  "issues": [
+    {
+      "id": "W-101",
+      "title": "Capture the ZenML 0.99.0 parity oracle",
+      "body": "## Scope\n\nBuild clean stock-server, SDK and dashboard test environments. Pin exact Python/server packages, image digests, dashboard revision or served build hash, active stack and environment in a machine-readable fixture manifest. Add a sanitized request recorder with redirects disabled for wire tests. Capture both internal REST calls and normal SDK invocations. Compare the existing 0.98.1 Pande fixture and re-record behavior that changed.\n\nWork W-101. Inventory F-001, F-002, C-001. Evidence [SDK snapshot, placeholder and submission](https://github.com/zenml-io/zenml/blob/61569b1e08e71372c37effd94f7e1f17da4140c4/src/zenml/pipelines/pipeline_definition.py#L1094-L1220) · [Per-attempt REST headers](https://github.com/zenml-io/zenml/blob/61569b1e08e71372c37effd94f7e1f17da4140c4/src/zenml/zen_stores/rest_zen_store.py#L5175-L5195) · [Run routes and created flag](https://github.com/zenml-io/zenml/blob/61569b1e08e71372c37effd94f7e1f17da4140c4/src/zenml/zen_server/routers/runs_endpoints.py#L134-L235) · [Run detail and hydration](https://github.com/zenml-io/zenml/blob/61569b1e08e71372c37effd94f7e1f17da4140c4/src/zenml/zen_server/routers/runs_endpoints.py#L282-L336).\n\n## Acceptance criteria\n\n- **AC-101 — Record a cold and warm run.** An empty 0.99.0 MySQL workspace has an API key and a named two-step CPU pipeline. The first step emits a deterministic JSON artifact and log marker. The second reads it and emits an output and metric. Run the pinned CLI twice with caching enabled and save the normalized request and response transcript. Expected result. The transcript contains snapshot, run, step, artifact and cache operations, the second run shows at least one cache hit, and the fixture manifest ties every versioned output to its source and runtime pin.\n- **AC-102 — Freeze redirect and error behavior.** The oracle has one allowed project and one project excluded by the caller’s scoped identity. Capture exact method, path, status, Location and response shape for representative canonical and trailing-slash routes with automatic redirects disabled, then repeat as the denied identity. Expected result. The fixture records which requests redirect or fail, as well as literal status and payload evidence with only agreed nondeterministic fields normalized.",
+      "milestone": "PoC",
+      "phase_plans": [
+        "phase/00-poc/c-001-conformance-oracle.md",
+        "phase/00-poc/f-001-stock-client-and-dashboard.md",
+        "phase/00-poc/f-002-pipeline-submission.md"
+      ],
+      "blocked_by": [],
+      "type": "Task",
+      "labels": [
+        "documentation"
+      ],
+      "fields": {
+        "Priority": "High",
+        "Uncertainty": "Medium",
+        "Complexity": "Medium"
+      }
+    },
+    {
+      "id": "W-102",
+      "title": "Qualify the ZenML S3 flavor against R2",
+      "body": "## Scope\n\nConfigure the existing S3 flavor with the account-scoped R2 S3 endpoint, region `auto`, and a test bucket. Use environment-scoped credentials and compare reachable operations with the 0.99.0 materializer and log exporter. If an exercised call needs different semantics, isolate it in a small flavor or log adapter and record the reason.\n\nWork W-102. Inventory F-004, C-004. Evidence [S3 endpoint and credential fields](https://github.com/zenml-io/zenml/blob/61569b1e08e71372c37effd94f7e1f17da4140c4/src/zenml/integrations/s3/flavors/s3_artifact_store_flavor.py#L54-L91) · [S3 bucket version check](https://github.com/zenml-io/zenml/blob/61569b1e08e71372c37effd94f7e1f17da4140c4/src/zenml/integrations/s3/artifact_stores/s3_artifact_store.py#L192-L221) · [S3 version-check exception handling](https://github.com/zenml-io/zenml/blob/61569b1e08e71372c37effd94f7e1f17da4140c4/src/zenml/integrations/s3/artifact_stores/s3_artifact_store.py#L610-L624) · [Artifact log finalization](https://github.com/zenml-io/zenml/blob/61569b1e08e71372c37effd94f7e1f17da4140c4/src/zenml/log_stores/artifact/artifact_log_exporter.py#L284-L304).\n\n## Acceptance criteria\n\n- **AC-103 — Verify artifact and multipart round trips.** A disposable R2 bucket uses scoped S3 credentials and the configured ZenML S3 flavor. The fixture includes a JSON artifact and a binary payload above the client multipart threshold. Write, list and stat both outputs through the ZenML path, retrieve bytes, then delete only a fixture key using the authorized cleanup identity. Expected result. The returned bytes match recorded digests, all listed metadata points to reachable keys, and the cleanup leaves unrelated keys intact.\n- **AC-104 — Exercise R2 log finalization.** The stock artifact-log exporter targets R2 and captures three numbered log records. A probe records the response classification of GetBucketVersioning. Finalize the log and retrieve it via the stock server’s product-log path. Expected result. All three records are readable in order. If the stock flavor fails, the recorded error and a passing rerun with an isolated compatibility adapter are required for the seam to proceed.",
+      "milestone": "PoC",
+      "phase_plans": [
+        "phase/00-poc/c-004-python-and-r2.md",
+        "phase/00-poc/f-004-r2-artifacts-and-logs.md"
+      ],
+      "blocked_by": [
+        "W-101"
+      ],
+      "type": "Task",
+      "labels": [
+        "question"
+      ],
+      "fields": {
+        "Priority": "High",
+        "Uncertainty": "Medium",
+        "Complexity": "Medium"
+      }
+    },
+    {
+      "id": "W-103",
+      "title": "Persist dispatch intent before acknowledging launch",
+      "body": "## Scope\n\nDefine an authenticated dispatch contract using workspace, snapshot, run UUID, logical submission key and allowlisted image reference. Store a request digest and deterministic Workflow instance identity in a run-scoped SQLite DO before returning 202. Reconcile the launch gap by DO alarm or scheduled scan. Keep credentials out of receipt state and events.\n\nWork W-103. Inventory F-002, C-003. Evidence [Orchestrator submission and run identity](https://github.com/zenml-io/zenml/blob/61569b1e08e71372c37effd94f7e1f17da4140c4/src/zenml/orchestrators/base_orchestrator.py#L173-L238) · [Run get-or-create implementation](https://github.com/zenml-io/zenml/blob/61569b1e08e71372c37effd94f7e1f17da4140c4/src/zenml/zen_stores/sql_zen_store.py#L7371-L7492).\n\n## Acceptance criteria\n\n- **AC-105 — Deduplicate Worker admission.** The fixture has one authorized workspace, one ZenML run UUID and two clients replaying the same dispatch command. Send the command concurrently ten times, then issue the same logical key with a different request digest. Expected result. The matching calls return the same 202 receipt and launch identity, the conflicting digest is rejected with 409, and there is one durable intent.\n- **AC-106 — Recover admission after Worker restart.** A fault hook can interrupt execution after the DO commits admission and before creating the Workflow instance. Drop the initial response, restart the Worker or DO instance, and resubmit or allow its alarm to reconcile. Expected result. The original receipt is recoverable and exactly one Workflow instance becomes visible under the deterministic ID within 120 seconds of dependency recovery.",
+      "milestone": "PoC",
+      "phase_plans": [
+        "phase/00-poc/c-003-durable-dispatch.md",
+        "phase/00-poc/f-002-pipeline-submission.md"
+      ],
+      "blocked_by": [
+        "W-101"
+      ],
+      "type": "Feature",
+      "labels": [
+        "enhancement"
+      ],
+      "fields": {
+        "Priority": "High",
+        "Uncertainty": "High",
+        "Complexity": "Medium"
+      }
+    },
+    {
+      "id": "W-104",
+      "title": "Prove the D1 mutation primitives",
+      "body": "## Scope\n\nBuild a minimal binding-level spike with synthetic run, step, output and receipt rows. Compare an immutable command marker, guarded updates and constrained inserts. Use SQL-backed preconditions or verified rollback-on-conflict semantics. Keep a separate observation for local workerd and hosted D1. Record schema, raw statement results and a storage decision.\n\nWork W-104. Inventory F-005, F-006, C-005. Evidence [Run get-or-create implementation](https://github.com/zenml-io/zenml/blob/61569b1e08e71372c37effd94f7e1f17da4140c4/src/zenml/zen_stores/sql_zen_store.py#L7371-L7492) · [Step update links and status commits](https://github.com/zenml-io/zenml/blob/61569b1e08e71372c37effd94f7e1f17da4140c4/src/zenml/zen_stores/sql_zen_store.py#L13117-L13255) · [Separate run-index allocation](https://github.com/zenml-io/zenml/blob/61569b1e08e71372c37effd94f7e1f17da4140c4/src/zenml/zen_stores/sql_zen_store.py#L6993-L7016).\n\n## Acceptance criteria\n\n- **AC-107 — Prove conditional writes and rollback.** Synthetic D1 fixtures contain one active attempt, one fenced attempt, a unique output relation and a receipt table. Execute the proposed guarded completion batch against both attempts, then force a constraint failure after the first statement and before the last. Expected result. The active attempt yields one link and a receipt. The fenced attempt creates neither. The forced failure leaves the original status and zero links or receipts. Results agree on local and hosted D1.\n- **AC-108 — Prove retry behavior across commits.** The spike stores a committed command result and corresponding canonical row ID under a deterministic command key. Interrupt the caller after a successful hosted batch and replay it with the same command key under a new trace ID. Expected result. The replay returns the original row ID and result without another mutation. The ledger can distinguish a retry from a key collision with a different payload.",
+      "milestone": "PoC",
+      "phase_plans": [
+        "phase/00-poc/c-005-d1-command-boundary.md",
+        "phase/00-poc/f-005-d1-run-identity.md",
+        "phase/00-poc/f-006-d1-completion-and-lineage.md"
+      ],
+      "blocked_by": [],
+      "type": "Task",
+      "labels": [
+        "question"
+      ],
+      "fields": {
+        "Priority": "High",
+        "Uncertainty": "High",
+        "Complexity": "High"
+      }
+    },
+    {
+      "id": "W-105",
+      "title": "Package a Cloudflare stack for the stock ZenML server",
+      "body": "## Scope\n\nProvide Python flavor config, registration and a deployable Worker with Static Assets and a same-origin API proxy if needed by the pinned dashboard. Preserve stock tokens, status, redirects and route semantics. Document validated images, stack registration, bootstrap and per-environment bindings. Keep MySQL credentials scoped to the stock server.\n\nWork W-105. Inventory F-001, F-002, C-002. Evidence [SDK snapshot, placeholder and submission](https://github.com/zenml-io/zenml/blob/61569b1e08e71372c37effd94f7e1f17da4140c4/src/zenml/pipelines/pipeline_definition.py#L1094-L1220) · [Orchestrator submission and run identity](https://github.com/zenml-io/zenml/blob/61569b1e08e71372c37effd94f7e1f17da4140c4/src/zenml/orchestrators/base_orchestrator.py#L173-L238) · [FastAPI startup and thread-backed services](https://github.com/zenml-io/zenml/blob/61569b1e08e71372c37effd94f7e1f17da4140c4/src/zenml/zen_server/zen_server_api.py#L157-L211) · [Required stock SQL store](https://github.com/zenml-io/zenml/blob/61569b1e08e71372c37effd94f7e1f17da4140c4/src/zenml/zen_server/utils.py#L555-L576).\n\n## Acceptance criteria\n\n- **AC-109 — Install and submit without changing pipeline code.** A clean virtual environment has the pinned SDK and the installable flavor package. The stock ZenML server has MySQL and the stack’s registry and object settings are provisioned. Install and register the flavor, log in through the Worker endpoint and submit the fixture with the normal SDK or CLI. Expected result. ZenML resolves the active stack, registers the snapshot, preserves the placeholder run UUID and obtains a Cloudflare dispatch receipt without changing fixture pipeline code.\n- **AC-110 — Preserve proxy status and authorization.** The stock server has a pinned dashboard build and two identities with different project scope. Use both identities through the Worker to run the oracle’s bootstrap and authorized versus denied detail reads including slash variants. Expected result. The owner reaches the expected dashboard and detail response, the foreign caller gets the oracle’s failure response, and the proxy preserves status, Location and body shape.",
+      "milestone": "Prototype",
+      "phase_plans": [
+        "phase/01-prototype/c-002-api-and-identity.md",
+        "phase/01-prototype/f-001-stock-client-and-dashboard.md",
+        "phase/01-prototype/f-002-pipeline-submission.md"
+      ],
+      "blocked_by": [
+        "W-101",
+        "W-103"
+      ],
+      "type": "Feature",
+      "labels": [
+        "enhancement"
+      ],
+      "fields": {
+        "Priority": "High",
+        "Uncertainty": "Medium",
+        "Complexity": "High"
+      }
+    },
+    {
+      "id": "W-106",
+      "title": "Execute the pinned Python runner under Workflows",
+      "body": "## Scope\n\nImplement one Workflow per admitted run and one pinned CPU runner image through the Durable Object scheduling policy. Pass the snapshot and stable orchestrator run ID into the existing Python entrypoint. Mint short-lived run and object grants at launch and keep worker payloads to IDs and references. Use native ZenML cache handling, step reporting and artifact storage.\n\nWork W-106. Inventory F-003, F-004, C-003, C-004. Evidence [Pipeline container entrypoint](https://github.com/zenml-io/zenml/blob/61569b1e08e71372c37effd94f7e1f17da4140c4/src/zenml/entrypoints/pipeline_entrypoint_configuration.py#L20-L38) · [Step input preparation and registration](https://github.com/zenml-io/zenml/blob/61569b1e08e71372c37effd94f7e1f17da4140c4/src/zenml/orchestrators/step_launcher.py#L184-L256) · [Cached step publication](https://github.com/zenml-io/zenml/blob/61569b1e08e71372c37effd94f7e1f17da4140c4/src/zenml/orchestrators/step_run_utils.py#L530-L596) · [Step output artifact batch](https://github.com/zenml-io/zenml/blob/61569b1e08e71372c37effd94f7e1f17da4140c4/src/zenml/orchestrators/step_runner.py#L821-L851).\n\n## Acceptance criteria\n\n- **AC-111 — Verify two-step execution and cache reuse.** The stock server, Cloudflare stack, approved runner image and R2 bucket are available in staging. Start a cold run and repeat with identical inputs. Compare the dashboard and REST view with the oracle. Expected result. The cold run completes both steps and publishes verified input and output links. At least one repeat step is reported cached with the expected original artifact-version ID. An execution-side marker confirms the cached step body did not run again.\n- **AC-112 — Reconcile an ambiguous Container start.** A named Container instance is bound to a stable run and attempt identity. The launcher can lose the response to the first start. Induce a lost start response and let Workflow retry and the DO query the original instance. Expected result. The Workflow reuses the same intended attempt identity. The fixture records one admitted job execution and a single canonical ZenML run.",
+      "milestone": "Prototype",
+      "phase_plans": [
+        "phase/01-prototype/c-003-durable-dispatch.md",
+        "phase/01-prototype/c-004-python-and-r2.md",
+        "phase/01-prototype/f-003-execution-and-stop.md",
+        "phase/01-prototype/f-004-r2-artifacts-and-logs.md"
+      ],
+      "blocked_by": [
+        "W-102",
+        "W-105"
+      ],
+      "type": "Feature",
+      "labels": [
+        "enhancement"
+      ],
+      "fields": {
+        "Priority": "High",
+        "Uncertainty": "High",
+        "Complexity": "High"
+      }
+    },
+    {
+      "id": "W-107",
+      "title": "Fence stop and recover missing runner outcomes",
+      "body": "## Scope\n\nUse authoritative ZenML status for product state and DO attempt state for infrastructure. Validate callback scope and generation, persist observations, and wait or reconcile boundedly when events are missed. Route stop through ZenML and stop the matching Container. Define a stale lease policy so a retry cannot revive a stopped run.\n\nWork W-107. Inventory F-003, C-003, C-007. Evidence [Run stop handler](https://github.com/zenml-io/zenml/blob/61569b1e08e71372c37effd94f7e1f17da4140c4/src/zenml/zen_server/routers/runs_endpoints.py#L520-L542) · [Pipeline status calculation and stop handling](https://github.com/zenml-io/zenml/blob/61569b1e08e71372c37effd94f7e1f17da4140c4/src/zenml/zen_stores/sql_zen_store.py#L13476-L13565) · [Step update links and status commits](https://github.com/zenml-io/zenml/blob/61569b1e08e71372c37effd94f7e1f17da4140c4/src/zenml/zen_stores/sql_zen_store.py#L13117-L13255).\n\n## Acceptance criteria\n\n- **AC-113 — Recover a lost or duplicated callback.** A test run commits terminal metadata and its runner exits. Workflow callback delivery can be suppressed or replayed. Drop the first callback, let polling discover exit, then replay two callbacks including one from an older generation. Expected result. Current dispatch state settles once within 120 seconds of dependency recovery and matches the committed ZenML result. The stale callback creates no state advance.\n- **AC-114 — Stop a running job.** A fixture step blocks at a test barrier and is visible as running. Stop the run through the ZenML Stop endpoint, release the barrier after stop wins and deliver the runner’s late result. Expected result. Future dependent steps and retries stay stopped, the matching job is signalled, the run does not return to running or success, and the dashboard reaches the stock terminal result within 120 seconds of dependency recovery.\n- **AC-115 — Surface runner death before completion.** A fixture run has a live heartbeat and no terminal record. Kill the container and suppress its callback while retry budget is explicitly exhausted. Expected result. Reconciliation removes the stale attempt from active dispatch and publishes the applicable stock failure or stopped state within 120 seconds of dependency recovery. The run does not remain indefinitely running.",
+      "milestone": "Prototype",
+      "phase_plans": [
+        "phase/01-prototype/c-003-durable-dispatch.md",
+        "phase/01-prototype/c-007-observability-and-release.md",
+        "phase/01-prototype/f-003-execution-and-stop.md"
+      ],
+      "blocked_by": [
+        "W-106"
+      ],
+      "type": "Feature",
+      "labels": [
+        "enhancement"
+      ],
+      "fields": {
+        "Priority": "High",
+        "Uncertainty": "High",
+        "Complexity": "High"
+      }
+    },
+    {
+      "id": "W-108",
+      "title": "Qualify R2 access and correlate pipeline telemetry",
+      "body": "## Scope\n\nSeparate dashboard-visible product logs from operational metrics and traces. Scope S3 grants to input/output prefixes and separate readers and cleanup. Validate grant refresh before long or multipart work. Join Worker, Workflow and runner signals by workspace, run, and attempt IDs while keeping those IDs out of metric label cardinality.\n\nWork W-108. Inventory F-004, C-004, C-006, C-007. Evidence [Artifact log finalization](https://github.com/zenml-io/zenml/blob/61569b1e08e71372c37effd94f7e1f17da4140c4/src/zenml/log_stores/artifact/artifact_log_exporter.py#L284-L304) · [Download and visualization routes](https://github.com/zenml-io/zenml/blob/61569b1e08e71372c37effd94f7e1f17da4140c4/src/zenml/zen_server/routers/artifact_version_endpoints.py#L350-L469) · [Per-signal OpenTelemetry setup](https://github.com/zenml-io/zenml/blob/61569b1e08e71372c37effd94f7e1f17da4140c4/src/zenml/zen_server/otel.py#L111-L138).\n\n## Acceptance criteria\n\n- **AC-116 — Serve authorized logs and deny neighboring objects.** A runner and dashboard identity have scoped credentials for workspace A and workspace B contains a foreign fixture key. Finalize a known log, download its artifact via the dashboard/API, then attempt direct and authorized-route access to the foreign object and repeat after runner credential expiry. Expected result. Authorized content matches the expected log and digest. Foreign or expired access is denied. No raw credential, authorization header or artifact bytes appear in telemetry.\n- **AC-117 — Correlate a recovered launch from operational telemetry.** Worker and runner telemetry exports are enabled and one known launch attempt is queued for retry. Inject a timeout and recover using the same dispatch ID. Expected result. An operator can find admission, launch retry and terminal outcome by workspace, run and attempt identity. A retry metric increases and the product log remains independently accessible.",
+      "milestone": "Prototype",
+      "phase_plans": [
+        "phase/01-prototype/c-004-python-and-r2.md",
+        "phase/01-prototype/c-006-replay-and-retention.md",
+        "phase/01-prototype/c-007-observability-and-release.md",
+        "phase/01-prototype/f-004-r2-artifacts-and-logs.md"
+      ],
+      "blocked_by": [
+        "W-106"
+      ],
+      "type": "Feature",
+      "labels": [
+        "enhancement"
+      ],
+      "fields": {
+        "Priority": "High",
+        "Uncertainty": "Medium",
+        "Complexity": "Medium"
+      }
+    },
+    {
+      "id": "W-109",
+      "title": "Establish an isolated D1 metadata endpoint and identity contract",
+      "body": "## Scope\n\nDefine a narrow application-layer store organized around workspace commands. Reuse Pande’s Worker tooling if it can support the bound D1 checks and 0.99.0 request harness. Implement the fixture’s bootstrap, login, project/stack/read and snapshot routes from the recorded transcript. Keep the whole test workspace on one authority. Publish a route matrix including aliases, supported failures and opted-out operations.\n\nWork W-109. Inventory F-001, F-005, C-001, C-002, C-005. Evidence [Required stock SQL store](https://github.com/zenml-io/zenml/blob/61569b1e08e71372c37effd94f7e1f17da4140c4/src/zenml/zen_server/utils.py#L555-L576) · [REST request authentication](https://github.com/zenml-io/zenml/blob/61569b1e08e71372c37effd94f7e1f17da4140c4/src/zenml/zen_server/routers/auth_endpoints.py#L221-L303) · [Server info route](https://github.com/zenml-io/zenml/blob/61569b1e08e71372c37effd94f7e1f17da4140c4/src/zenml/zen_server/routers/server_endpoints.py#L66-L105) · [Per-attempt REST headers](https://github.com/zenml-io/zenml/blob/61569b1e08e71372c37effd94f7e1f17da4140c4/src/zenml/zen_stores/rest_zen_store.py#L5175-L5195) · [Snapshot registration](https://github.com/zenml-io/zenml/blob/61569b1e08e71372c37effd94f7e1f17da4140c4/src/zenml/zen_server/routers/pipeline_snapshot_endpoints.py#L128-L162).\n\n## Acceptance criteria\n\n- **AC-118 — Boot the unchanged SDK against the isolated workspace.** An empty dedicated pilot D1 database has the versioned schema, provisioned stack and workspace-scoped identity. The client is the unmodified pinned ZenML SDK. Log in, discover the server, resolve project and stack, register a fixture snapshot and retrieve it using the actual SDK path. Expected result. The pinned SDK decodes all responses, preserves the fixture’s references and supported error shapes, and a traced request touches only the selected workspace’s metadata authority.\n- **AC-119 — Enforce tenant and expired-token boundaries.** The fixture has a foreign workspace identity, an expired runner token and an authorized owner. Try canonical and captured alias routes, including the trailing-slash variants, against the owner’s run with each identity. Expected result. Denied identities get the oracle’s status and response shape and cause no mutation. The allowed owner succeeds. No fallback forwards the denied request to stock MySQL.",
+      "milestone": "MVP",
+      "phase_plans": [
+        "phase/02-mvp/c-001-conformance-oracle.md",
+        "phase/02-mvp/c-002-api-and-identity.md",
+        "phase/02-mvp/c-005-d1-command-boundary.md",
+        "phase/02-mvp/f-001-stock-client-and-dashboard.md",
+        "phase/02-mvp/f-005-d1-run-identity.md"
+      ],
+      "blocked_by": [
+        "W-101",
+        "W-104",
+        "W-105"
+      ],
+      "type": "Feature",
+      "labels": [
+        "enhancement"
+      ],
+      "fields": {
+        "Priority": "High",
+        "Uncertainty": "High",
+        "Complexity": "High"
+      }
+    },
+    {
+      "id": "W-110",
+      "title": "Port placeholder adoption and run identity to D1",
+      "body": "## Scope\n\nImplement `GetOrCreateRun` with constraints and D1-safe conditional writes. Use the stock snapshot/external run identity and placeholder precedence. Preserve existing UUID on adoption, distinguish a reuse from a duplicate-name conflict, and capture run index and counter semantics rather than assuming gapless allocation. Treat the transport receipt and stable business identity separately.\n\nWork W-110. Inventory F-005, C-005. Evidence [Run get-or-create implementation](https://github.com/zenml-io/zenml/blob/61569b1e08e71372c37effd94f7e1f17da4140c4/src/zenml/zen_stores/sql_zen_store.py#L7371-L7492) · [Matching and null-ID placeholder adoption](https://github.com/zenml-io/zenml/blob/61569b1e08e71372c37effd94f7e1f17da4140c4/src/zenml/zen_stores/sql_zen_store.py#L7245-L7326) · [Separate run-index allocation](https://github.com/zenml-io/zenml/blob/61569b1e08e71372c37effd94f7e1f17da4140c4/src/zenml/zen_stores/sql_zen_store.py#L6993-L7016) · [Run routes and created flag](https://github.com/zenml-io/zenml/blob/61569b1e08e71372c37effd94f7e1f17da4140c4/src/zenml/zen_server/routers/runs_endpoints.py#L134-L235) · [Per-attempt REST headers](https://github.com/zenml-io/zenml/blob/61569b1e08e71372c37effd94f7e1f17da4140c4/src/zenml/zen_stores/rest_zen_store.py#L5175-L5195).\n\n## Acceptance criteria\n\n- **AC-120 — Race placeholder adoption with a fresh idempotency key.** Create an `INITIALIZING` placeholder for the fixture snapshot and prepare two authorized `POST /api/v1/runs` requests with the same unassigned orchestrator identifier. Release both requests concurrently, then replay the same business request with a new `Idempotency-Key`. Expected result. Both contenders resolve the original placeholder UUID. The adoption reports created and later reuse reports false. There is one run identity and the fixture’s captured run-index behavior is preserved.\n- **AC-121 — Check placeholder precedence and run-name conflict.** Seed a matching placeholder, a null-external-ID placeholder for the same snapshot, and an unrelated run with a conflicting run name. Adopt the matching external identity, then submit a distinct run using the unrelated run’s name. Expected result. The matching placeholder wins and the null placeholder remains available. The name conflict matches the stock HTTP response and creates no canonical run for the distinct identity.",
+      "milestone": "MVP",
+      "phase_plans": [
+        "phase/02-mvp/c-005-d1-command-boundary.md",
+        "phase/02-mvp/f-005-d1-run-identity.md"
+      ],
+      "blocked_by": [
+        "W-109"
+      ],
+      "type": "Feature",
+      "labels": [
+        "enhancement"
+      ],
+      "fields": {
+        "Priority": "High",
+        "Uncertainty": "High",
+        "Complexity": "High"
+      }
+    },
+    {
+      "id": "W-111",
+      "title": "Port D1 artifact registration and fenced completion",
+      "body": "## Scope\n\nMaterialize attempt-scoped R2 bytes, register artifact versions through the stock batch route contract, and put output relations, step transition and completion receipt in a guarded batch. Preserve the externally visible separation between registration and completion. Implement run status advancement with explicit stop precedence. Treat stop as authoritative, and independently preserve the oracle’s allowed late step update behavior.\n\nWork W-111. Inventory F-006, C-004, C-005, C-006. Evidence [Step output artifact batch](https://github.com/zenml-io/zenml/blob/61569b1e08e71372c37effd94f7e1f17da4140c4/src/zenml/orchestrators/step_runner.py#L821-L851) · [Artifact batch route](https://github.com/zenml-io/zenml/blob/61569b1e08e71372c37effd94f7e1f17da4140c4/src/zenml/zen_server/routers/artifact_version_endpoints.py#L131-L174) · [Successful step publication](https://github.com/zenml-io/zenml/blob/61569b1e08e71372c37effd94f7e1f17da4140c4/src/zenml/orchestrators/publish_utils.py#L42-L61) · [Step update route](https://github.com/zenml-io/zenml/blob/61569b1e08e71372c37effd94f7e1f17da4140c4/src/zenml/zen_server/routers/steps_endpoints.py#L174-L198) · [Step update links and status commits](https://github.com/zenml-io/zenml/blob/61569b1e08e71372c37effd94f7e1f17da4140c4/src/zenml/zen_stores/sql_zen_store.py#L13117-L13255) · [Pipeline status calculation and stop handling](https://github.com/zenml-io/zenml/blob/61569b1e08e71372c37effd94f7e1f17da4140c4/src/zenml/zen_stores/sql_zen_store.py#L13476-L13565).\n\n## Acceptance criteria\n\n- **AC-122 — Preserve artifact registration before step completion.** An active fixture step has uploaded its R2 result and has not sent successful completion. Send `POST /api/v1/artifact_versions/batch`, query the authorized artifact record and step, then send `PUT /api/v1/steps/{step_id}` with output IDs. Expected result. The registered artifact is visible at the stock point, successful output links appear at completion, and hydrated status and lineage agree with the stock transcript. No result points to missing R2 bytes.\n- **AC-123 — Reconcile a lost completion response.** An active fixture attempt has registered an output version, and the test transport can drop the completion response after durable commit. Send the successful step update, drop the response, then replay the captured body and key. Repeat a business replay with a fresh header. Expected result. The original receipt resolves the same-key replay. The fresh-key replay has the oracle’s observable disposition and no extra output edges, version rows or state transitions. A mismatched attempt cannot claim the receipt.\n- **AC-124 — Resolve concurrent stop and completion.** A D1 fixture execution can pause before the guarded write. Capture both winner orderings from the stock oracle. Force stop-first and completion-first interleavings, and send a late completion from an expired generation. Expected result. When stop wins, the terminal run stays stopped. The active late step response and any permitted lineage match the oracle for that ordering. An expired generation cannot advance state.\n- **AC-125 — Roll back a partial completion batch.** A test-only fault inserts a failing statement after the planned step transition and before the receipt write. Attempt the guarded completion, clear the fault and replay once. Expected result. The failed batch leaves no step status change, output links or receipt. Replay creates one successful outcome with the expected prior artifact registration intact.",
+      "milestone": "MVP",
+      "phase_plans": [
+        "phase/02-mvp/c-004-python-and-r2.md",
+        "phase/02-mvp/c-005-d1-command-boundary.md",
+        "phase/02-mvp/c-006-replay-and-retention.md",
+        "phase/02-mvp/f-006-d1-completion-and-lineage.md"
+      ],
+      "blocked_by": [
+        "W-106",
+        "W-110"
+      ],
+      "type": "Feature",
+      "labels": [
+        "enhancement"
+      ],
+      "fields": {
+        "Priority": "High",
+        "Uncertainty": "High",
+        "Complexity": "High"
+      }
+    },
+    {
+      "id": "W-112",
+      "title": "Verify run list, detail, cache, and lineage reads",
+      "body": "## Scope\n\nImplement only the fixture’s discovered read endpoints and indexed filters. Preserve page cursors or page parameters, UUID identity, filter and order tie-breaks, hydration, and authorized project scope. Use a primary read or D1 Sessions bookmark for causal post-write reads. Keep replica lag out of run admission, cache decisions and terminal status reads.\n\nWork W-112. Inventory F-001, F-006, C-001, C-005. Evidence [Run routes and created flag](https://github.com/zenml-io/zenml/blob/61569b1e08e71372c37effd94f7e1f17da4140c4/src/zenml/zen_server/routers/runs_endpoints.py#L134-L235) · [Run detail and hydration](https://github.com/zenml-io/zenml/blob/61569b1e08e71372c37effd94f7e1f17da4140c4/src/zenml/zen_server/routers/runs_endpoints.py#L282-L336) · [Step and DAG retrieval](https://github.com/zenml-io/zenml/blob/61569b1e08e71372c37effd94f7e1f17da4140c4/src/zenml/zen_server/routers/runs_endpoints.py#L386-L488) · [Cached step publication](https://github.com/zenml-io/zenml/blob/61569b1e08e71372c37effd94f7e1f17da4140c4/src/zenml/orchestrators/step_run_utils.py#L530-L596).\n\n## Acceptance criteria\n\n- **AC-126 — List zero-step runs without leaking a foreign record.** Seed an allowed run with no steps, enough allowed runs for two pages, tied timestamp values where possible, and a newer foreign run. Call the pinned default and filtered list routes, paginate, then query the zero-step run’s detail and nested steps. Expected result. Results match the oracle’s order, continuation and counts. The zero-step run remains visible in list and detail with an empty step collection, and foreign IDs are absent.\n- **AC-127 — Read completion and cached lineage causally.** The D1 fixture has one newly completed run and a second run that uses its cached step output. Read run, step and lineage via the supported API immediately after the writes using the chosen primary or Session path. Expected result. The reader sees the completed step, its outputs and the expected cached artifact IDs. The API reports no false cache miss after the acknowledged write.",
+      "milestone": "MVP",
+      "phase_plans": [
+        "phase/02-mvp/c-001-conformance-oracle.md",
+        "phase/02-mvp/c-005-d1-command-boundary.md",
+        "phase/02-mvp/f-001-stock-client-and-dashboard.md",
+        "phase/02-mvp/f-006-d1-completion-and-lineage.md"
+      ],
+      "blocked_by": [
+        "W-110",
+        "W-111"
+      ],
+      "type": "Feature",
+      "labels": [
+        "enhancement"
+      ],
+      "fields": {
+        "Priority": "High",
+        "Uncertainty": "Medium",
+        "Complexity": "High"
+      }
+    },
+    {
+      "id": "W-113",
+      "title": "Exercise hosted D1 contention and crash recovery",
+      "body": "## Scope\n\nRun the same tests on local and hosted D1 and keep timestamped independent output receipts. Introduce a durable dispatch obligation only where that API promises acceptance of work. For SDK split submit, distinguish placeholder visibility from separately accepted dispatch. Fence orphan cleanup against active grants and registered references. Use the staging load profile and record the keep-MySQL/escalate decision.\n\nWork W-113. Inventory F-006, F-007, C-005, C-006, C-007. Evidence [Step update links and status commits](https://github.com/zenml-io/zenml/blob/61569b1e08e71372c37effd94f7e1f17da4140c4/src/zenml/zen_stores/sql_zen_store.py#L13117-L13255) · [Run get-or-create implementation](https://github.com/zenml-io/zenml/blob/61569b1e08e71372c37effd94f7e1f17da4140c4/src/zenml/zen_stores/sql_zen_store.py#L7371-L7492) · [Step output artifact batch](https://github.com/zenml-io/zenml/blob/61569b1e08e71372c37effd94f7e1f17da4140c4/src/zenml/orchestrators/step_runner.py#L821-L851) · [Per-signal OpenTelemetry setup](https://github.com/zenml-io/zenml/blob/61569b1e08e71372c37effd94f7e1f17da4140c4/src/zenml/zen_server/otel.py#L111-L138).\n\n## Acceptance criteria\n\n- **AC-128 — Recover after upload before metadata publication.** An active attempt writes to an immutable R2 key, and the fault harness can kill its process before artifact-version registration. Kill the runner after upload, restart the job or reconcile it, then run the scoped cleanup over aged staging keys. Expected result. A committed retry references exactly one reachable object, or the abandoned object becomes an eligible orphan. Registered or live-attempt objects survive cleanup, and no successful metadata record points to the abandoned object.\n- **AC-129 — Recover an acknowledged dispatch obligation.** The pilot stores an acceptance receipt and dispatch obligation in one D1 transaction for an endpoint that promises launch. Kill the relay before delivery, then again after dispatch accepts and before relay settlement. Restart both components. Expected result. The obligation is still discoverable after each restart. Dispatch receives the same identity and one Workflow is admitted. The relay records settlement only after durable intake acknowledgment.\n- **AC-130 — Pass the proposed hosted contention envelope.** Use a paid, isolated D1 database with the supported schema, a documented region, 100 active steps and indexed fixture data. For 15 minutes sustain 30 metadata requests per second including heartbeats, run lists and completions, and inject a 100-transition burst within 10 seconds. Expected result. Outside intentional faults, critical-route p95 is at most 500 ms and timeouts or 5xx remain below 1 percent. There are zero lost writes or illegal transitions. Record p99, backlog, rows read and written, and any documented limit hit.\n- **AC-131 — Fail closed during a D1 outage.** A test workspace has accepted intents and verified artifact lineage. D1 access is paused or made unavailable through the test harness. Attempt new mutations, replay outstanding work, then restore database access and compare independent receipts. Expected result. New mutations fail closed while authority is unavailable. Previously acknowledged work is still owed and reconciles after access returns. No stale replica or MySQL fallback accepts writes for the workspace.",
+      "milestone": "MVP",
+      "phase_plans": [
+        "phase/02-mvp/c-005-d1-command-boundary.md",
+        "phase/02-mvp/c-006-replay-and-retention.md",
+        "phase/02-mvp/c-007-observability-and-release.md",
+        "phase/02-mvp/f-006-d1-completion-and-lineage.md",
+        "phase/02-mvp/f-007-release-and-recovery.md"
+      ],
+      "blocked_by": [
+        "W-107",
+        "W-108",
+        "W-111",
+        "W-112"
+      ],
+      "type": "Task",
+      "labels": [
+        "documentation"
+      ],
+      "fields": {
+        "Priority": "High",
+        "Uncertainty": "High",
+        "Complexity": "High"
+      }
+    },
+    {
+      "id": "W-114",
+      "title": "Qualify and roll back the Cloudflare stack release",
+      "body": "## Scope\n\nShip a versioned flavor artifact and Worker configuration with migrations, credential rotation, image catalog and operator runbook. Keep each admitted Workflow linked to a compatible Worker and runner image. Test staged deployments and rollback first. Record operational thresholds and a fallback to the existing orchestrator with stock metadata authority.\n\nWork W-114. Inventory F-002, F-003, F-007, C-003, C-004, C-007. Evidence [Orchestrator submission and run identity](https://github.com/zenml-io/zenml/blob/61569b1e08e71372c37effd94f7e1f17da4140c4/src/zenml/orchestrators/base_orchestrator.py#L173-L238) · [FastAPI startup and thread-backed services](https://github.com/zenml-io/zenml/blob/61569b1e08e71372c37effd94f7e1f17da4140c4/src/zenml/zen_server/zen_server_api.py#L157-L211) · [Artifact log finalization](https://github.com/zenml-io/zenml/blob/61569b1e08e71372c37effd94f7e1f17da4140c4/src/zenml/log_stores/artifact/artifact_log_exporter.py#L284-L304).\n\n## Acceptance criteria\n\n- **AC-132 — Rehearse hybrid release rollback with active work.** Staging has an active run on the previous runner digest and a new release with a forced readiness failure. Deploy to a small canary, raise the selected alert, close new admission and roll the Worker and stack selection back. Expected result. Existing admitted work settles through the compatible version or explicit reconciliation. New admission is restored on the previous release without duplicate logical runs and remains on stock metadata.\n- **AC-133 — Verify release evidence from a clean install.** Use a clean environment with fresh scoped credentials and fixed image digests. Install the release, submit a cold and warm run, rotate the test credential between runs and inspect operational and product logs. Expected result. The supported stack works after rotation, the cache and lineage tests still pass, the provenance is recorded and alerts are visible to the operator.",
+      "milestone": "Production",
+      "phase_plans": [
+        "phase/03-production/c-003-durable-dispatch.md",
+        "phase/03-production/c-004-python-and-r2.md",
+        "phase/03-production/c-007-observability-and-release.md",
+        "phase/03-production/f-002-pipeline-submission.md",
+        "phase/03-production/f-003-execution-and-stop.md",
+        "phase/03-production/f-007-release-and-recovery.md"
+      ],
+      "blocked_by": [
+        "W-107",
+        "W-108"
+      ],
+      "type": "Task",
+      "labels": [
+        "documentation"
+      ],
+      "fields": {
+        "Priority": "High",
+        "Uncertainty": "Medium",
+        "Complexity": "High"
+      }
+    },
+    {
+      "id": "W-115",
+      "title": "Rehearse D1 import, restore, and workspace fencing",
+      "body": "## Scope\n\nWrite a read-only export and versioned import into an isolated D1 copy. Validate UUIDs, counters, versions, auth ownership and object integrity. Rehearse freeze, drain, watermark, import, owner-epoch flip and rollback, including post-flip writes. Reuse Pande’s independent replay-journal design where feasible and qualify it under the 0.99.0 payloads before any native production canary.\n\nWork W-115. Inventory F-007, C-002, C-005, C-006, C-007. Evidence [Required stock SQL store](https://github.com/zenml-io/zenml/blob/61569b1e08e71372c37effd94f7e1f17da4140c4/src/zenml/zen_server/utils.py#L555-L576) · [Run get-or-create implementation](https://github.com/zenml-io/zenml/blob/61569b1e08e71372c37effd94f7e1f17da4140c4/src/zenml/zen_stores/sql_zen_store.py#L7371-L7492) · [Step update links and status commits](https://github.com/zenml-io/zenml/blob/61569b1e08e71372c37effd94f7e1f17da4140c4/src/zenml/zen_stores/sql_zen_store.py#L13117-L13255).\n\n## Acceptance criteria\n\n- **AC-134 — Prove fenced import and rollback limits.** A disposable 0.99.0 source has snapshots, runs, cached lineage, and fixture R2 keys. An independent record identifies its last accepted operation. Freeze source writers, drain runs, export, import, compare counts and relationship digests, and switch an isolated workspace’s writer epoch. Try writes from both owners and rehearse the reverse path. Expected result. Only the selected epoch accepts writes. IDs, ownership and reachable lineage match the source. Before new D1 receipts rollback reopens the stock owner safely. After new D1 receipts rollback requires verified reverse replay or a halted workspace.\n- **AC-135 — Measure primary-loss recovery against independent receipts.** Select a disposable D1 workspace, write a baseline backup, then generate later accepted mutations and record receipts outside the workspace. Restore or reconstruct a lost copy through the planned recovery path, then reconcile the independent receipts, object digests and owed dispatches. Expected result. Every acknowledged native mutation in the supported failure model is recovered with its payload and required effect. Recovery takes at most 60 minutes from detection and fencing to validated reads and admission. Independent receipts, object digests and owed dispatches reconcile without duplicates.\n- **AC-136 — Recover a sealed mutation after D1 apply fails.** A fenced writer can seal a replay-complete operation in a surviving journal, and the fault harness can interrupt D1 apply before sending the response. Interrupt apply after the journal advances, retry the command as the same principal, then restart the writer and verify affected reads and admissions. Expected result. The writer reconciles the sealed revision exactly once before reopening affected reads and writes. A successful receipt requires verifiable D1 application and an independently recoverable record.",
+      "milestone": "Production",
+      "phase_plans": [
+        "phase/03-production/c-002-api-and-identity.md",
+        "phase/03-production/c-005-d1-command-boundary.md",
+        "phase/03-production/c-006-replay-and-retention.md",
+        "phase/03-production/c-007-observability-and-release.md",
+        "phase/03-production/f-007-release-and-recovery.md"
+      ],
+      "blocked_by": [
+        "W-113"
+      ],
+      "type": "Task",
+      "labels": [
+        "documentation"
+      ],
+      "fields": {
+        "Priority": "High",
+        "Uncertainty": "High",
+        "Complexity": "High"
+      }
+    }
+  ]
+}

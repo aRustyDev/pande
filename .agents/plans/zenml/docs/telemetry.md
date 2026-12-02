@@ -1,0 +1,15 @@
+# Telemetry and qualification evidence
+
+| Signal | Source and owner | Target and evidence |
+| --- | --- | --- |
+| Traces | ZenML server supports per-signal OpenTelemetry export. Worker, Workflow and job retain their own invocation boundaries. [Per-signal OpenTelemetry setup](https://github.com/zenml-io/zenml/blob/61569b1e08e71372c37effd94f7e1f17da4140c4/src/zenml/zen_server/otel.py#L111-L138) | Join admissions, launches and publications with workspace/run/attempt/dispatch identities. Propagate trace context across authorized boundaries when configured. Show the same logical launch across timeout and retry. |
+| Metrics | Run statistics and status are product metadata. Exported infrastructure metric names depend on the deployed server configuration. [Server info route](https://github.com/zenml-io/zenml/blob/61569b1e08e71372c37effd94f7e1f17da4140c4/src/zenml/zen_server/routers/server_endpoints.py#L66-L105) | Measure enqueue-to-start, oldest owed intent, duplicate requests, callback recovery, heartbeat lateness, queries, rows scanned/written and compute capacity. Use bounded dimensions such as route and outcome. Keep IDs in logs and traces. |
+| Product logs | Default artifact-backed exporter finalizes product logs separately from server logs. [Artifact log finalization](https://github.com/zenml-io/zenml/blob/61569b1e08e71372c37effd94f7e1f17da4140c4/src/zenml/log_stores/artifact/artifact_log_exporter.py#L284-L304) | Retrieve the three ordered synthetic records through the dashboard/API with scoped access. Verify expiry, redaction, and independent retention of operational traces. |
+| Operational logs | Worker and runner each report structured health signals | Verify that admission, stale or duplicate callbacks, lease expiry and cleanup are searchable. Exclude auth headers, secrets and artifact bodies. Document sampling and loss assumptions. [Workers observability](https://developers.cloudflare.com/workers/observability/) |
+
+## Evidence and load budgets
+
+- Collect source package and image pins, schema revision, region and tier, fixture seed, workload class, UTC timestamps, case ID and independent outcome receipts.
+- Keep source and pilot captures separate. Store exact supported wire forms with the minimal normalization list. Include canonical and slash paths, explicit project scope, empty read responses, negative cases and worker restarts.
+- Begin with the MVP’s proposed 100-active-step and 30-request-per-second exercise with a 100-transition burst. Report p50, p95 and p99, errors/timeouts, successful and rejected transitions, backlog, query count, rows scanned/written and R2/runner cost inputs. Replace this envelope with signed-off staging/production targets as traffic evidence arrives. [D1 limits](https://developers.cloudflare.com/d1/platform/limits/) · [D1 pricing](https://developers.cloudflare.com/d1/platform/pricing/)
+- Release monitoring covers retry age, drift by attempt generation, late or missing runner events, abandoned object age and failed grants. Define alerts and runbook ownership before promotion. Retention periods remain an operator decision.
