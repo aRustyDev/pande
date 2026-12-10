@@ -1,6 +1,6 @@
 # Separate source dependency graphs
 
-[Index](README.md) · [Stage gates](stages.md). Each arrow means the item on the left depends on the items on the right. These are separate source DAGs, not cross-pin dependencies or claims of completion. [0.98.1 source graph](/Users/asmith/repos/arustydev/skyaflaum/runs/20261209-deja-design/wave2/pande/draft-plan/docs/github-issues.md) · [0.99.0 source graph](../../../../.agents/plans/zenml/docs/github-issues.md) · [issue crosswalk](../../../../.agents/plans/zenml/docs/pande-crosswalk.md).
+[Index](README.md) · [Stage gates](stages.md). Each arrow means the item on the left depends on the items on the right. These are separate source DAGs, not cross-pin dependencies or claims of completion. 0.98.1 source graph (Skyaflaum coordinator repository: `runs/20261209-deja-design/wave2/pande/draft-plan/docs/github-issues.md`) · [0.99.0 source graph](../../../../.agents/plans/zenml/docs/github-issues.md) · [issue crosswalk](../../../../.agents/plans/zenml/docs/pande-crosswalk.md).
 
 | 0.98.1 draft item | Direct prerequisites |
 | --- | --- |

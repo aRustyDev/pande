@@ -10,9 +10,9 @@
 | External Python flavor | E local P-ADMIT | S T-STACK | S T-GATE/M-HLOAD | S R-HRELEASE |
 | Native authority Worker | D P-D1 is probe only; open M-NAUTH | D; open M-NAUTH | S isolated M-NAUTH/M-NRUN/M-NWRITE | S conditional R-NSEAL/R-NCUT |
 | Native outbox relay | D; open M-NRELAY | D; open M-NRELAY | E native host or separate scoped relay M-NRELAY | E or S conditional R-NSEAL/R-NCUT |
-| Run DO admission | E synthetic P-ADMIT | S T-RUN/T-GATE | S hybrid and native M-NRELAY | S R-HRELEASE; conditional R-NCUT |
+| Run DO admission | E synthetic P-ADMIT | S T-RUN/T-GATE | S hybrid T-GATE/M-HLOAD; native M-NRELAY | S R-HRELEASE; conditional R-NCUT |
 | Control adapter and DO control | D handshake only; open T-STOP | E hybrid authority adapter and private DO route T-STOP | E hybrid T-STOP; native M-NLOAD | E hybrid R-HRELEASE; native R-NCONTROL |
-| Observation adapter and DO observation | E synthetic P-ADMIT | E Workflow/controller host with scoped route T-STOP | E scoped native M-NLOAD | E hybrid R-HRELEASE; native R-NCONTROL |
+| Observation adapter and DO observation | E synthetic P-ADMIT | E Workflow/controller host with scoped route T-STOP | E hybrid T-STOP/M-HLOAD; scoped native M-NLOAD | E hybrid R-HRELEASE; native R-NCONTROL |
 | Workflow controller | D hosted; open T-RUN | S T-RUN/T-STOP | S hybrid M-HLOAD and native M-NRELAY | S hybrid R-HRELEASE; native R-NCUT |
 | CPU runner/executor | E local pinned fixture P-ORACLE | S supervised T-RUN | S hybrid M-HLOAD; native M-NLOAD | S hybrid R-HRELEASE; conditional native R-NCUT |
 | Scheduler and occurrence ledger | D; open R-NCONTROL | D; open R-NCONTROL | D by default; isolated experiment may precede R-NCONTROL | D until R-NCONTROL occurrence cases pass; then E/S with named host and ledger |

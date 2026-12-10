@@ -2,7 +2,7 @@
 
 [Index](README.md) · [Contracts](../worker-specs/contracts.md) · [Task graph](../tasks/graph.md) · [Roadmap](../roadmap/README.md).
 
-**Status and scope:** Accepted contract; final primitive needs evidence. This is a reviewed-corpus design disposition, not human approval or proof of implementation. **Accountable role:** Artifact and log owners; unassigned. **Approval history:** Independent [ADR design re-review](/Users/asmith/repos/arustydev/skyaflaum/runs/20261209-deja-design/wave2/pande/phase-12-review-02.md) passed revision `8aa3c0d34e94f00dbfc29121a5f18cd02e108e9f`; human approval and hosted qualification remain open.
+**Status and scope:** Accepted contract; final primitive needs evidence. This is a reviewed-corpus design disposition, not human approval or proof of implementation. **Accountable role:** Artifact and log owners; unassigned. **Approval history:** Independent ADR design re-review (Skyaflaum coordinator repository: `runs/20261209-deja-design/wave2/pande/phase-12-review-02.md`) passed revision `8aa3c0d34e94f00dbfc29121a5f18cd02e108e9f`; human approval and hosted qualification remain open.
 
 **Context:** Runner stages under attempt grant; publisher checks lease, size and digest and creates canonical bytes before version registration and output links. Cache preserves original IDs.
 

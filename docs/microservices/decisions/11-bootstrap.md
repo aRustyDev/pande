@@ -2,7 +2,7 @@
 
 [Index](README.md) · [Contracts](../worker-specs/contracts.md) · [Task graph](../tasks/graph.md) · [Roadmap](../roadmap/README.md).
 
-**Status and scope:** Accepted design constraint; early-revoke shorthand superseded. This is a reviewed-corpus design disposition, not human approval or proof of implementation. **Accountable role:** Stage operator and cleanup owner; unassigned. **Approval history:** Independent [ADR design re-review](/Users/asmith/repos/arustydev/skyaflaum/runs/20261209-deja-design/wave2/pande/phase-12-review-02.md) passed revision `8aa3c0d34e94f00dbfc29121a5f18cd02e108e9f`; human approval and hosted qualification remain open.
+**Status and scope:** Accepted design constraint; early-revoke shorthand superseded. This is a reviewed-corpus design disposition, not human approval or proof of implementation. **Accountable role:** Stage operator and cleanup owner; unassigned. **Approval history:** Independent ADR design re-review (Skyaflaum coordinator repository: `runs/20261209-deja-design/wave2/pande/phase-12-review-02.md`) passed revision `8aa3c0d34e94f00dbfc29121a5f18cd02e108e9f`; human approval and hosted qualification remain open.
 
 **Context:** Each stage needs independent state, operator, scoped credentials and self-service provisioning, recovery and readback.
 

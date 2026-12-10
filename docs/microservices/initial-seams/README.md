@@ -1,6 +1,6 @@
 # Pande initial seams
 
-Status: Phase 3 proposed revision, not an implementation or hosted qualification. Phase 1 baseline `ce0bf8971d87f3bb8de84338493bda98dde4206a`; Phase 2 analysis baseline `52812c88514563a9b3edf74d0a8965bcb87154eb`. [Operation inventory](operations.md) · [Architecture and flows](architecture.md) · [Platform dispositions](platform.md) · [Worker specifications](../worker-specs/README.md). Independent [Phase 3 design review](/Users/asmith/repos/arustydev/skyaflaum/runs/20261209-deja-design/wave2/pande/phase-03-review-02.md) passed revision `543af680b5ea95ca169b2dc3e5b9e3402ae78c3a`; hosted reachability and credentials remain open.
+Status: Phase 3 proposed revision, not an implementation or hosted qualification. Phase 1 baseline `ce0bf8971d87f3bb8de84338493bda98dde4206a`; Phase 2 analysis baseline `52812c88514563a9b3edf74d0a8965bcb87154eb`. [Operation inventory](operations.md) · [Architecture and flows](architecture.md) · [Platform dispositions](platform.md) · [Worker specifications](../worker-specs/README.md). Independent Phase 3 design review (Skyaflaum coordinator repository: `runs/20261209-deja-design/wave2/pande/phase-03-review-02.md`) passed revision `543af680b5ea95ca169b2dc3e5b9e3402ae78c3a`; hosted reachability and credentials remain open.
 
 ## Provenance and compatibility
 
