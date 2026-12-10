@@ -53,7 +53,9 @@
 | RET-HARNESS | T-GATE | Coordination owner | Retire synthetic launch bindings and fault hooks after hosted replacement, reconcile and verify absence. |
 | RET-PROBES | P-R2, P-D1, T-ART, M-NAUTH | Storage owner | After scoped replacements, reconcile and independently verify probe resources and grants removed. |
 | RET-RECEIPT | R-NSEAL | Native recovery owner | Retire experimental receipt path only after fenced migration and ledger verification; retain unresolved recovery access. |
-| RET-ROUTES | R-HRELEASE | Hybrid release owner | Retire hybrid old routes/images only after active-work and rollback obligations end; native routes require R-NCUT and its reversal gate. |
+| RET-HROUTES | R-HRELEASE | Hybrid release owner | Retire hybrid old routes/images after active-work and rollback obligations end; independently verify removal. |
+| RET-NROUTES-098 | R-NCUT, R-098-PIN | Native recovery owner | After 0.98.1 pin approval and reversal gate, reconcile active work, retain recovery-only access until safe, then independently verify old native writer-route removal. |
+| RET-NROUTES-099 | R-NCUT, R-099-115 | Native recovery owner | After 0.99.0 pin approval and reversal gate, reconcile active work, retain recovery-only access until safe, then independently verify old native writer-route removal. |
 | RET-EXEC | T-RUN | Execution owner | After equivalent qualified executor replacement and drained observed exit, revoke old grants and independently verify old executor absence. |
 | RET-ADAPTER | P-R2 | Artifact owner | After equivalent qualified S3/log adapter replacement, reconcile owed work and independently verify retired adapter and grants absent. |
 | RET-CLONES | M-NARCH | Recovery owner | After recovery evidence and holds permit, reconcile receipts and independently verify disposable restore clone deletion. |
