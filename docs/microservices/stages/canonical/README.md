@@ -1,0 +1,9 @@
+# Reconciled Pande stage plan
+
+Phase 9 proposed canonical plan at `dd85cc0b10884696367cb44920cd279dc257a17d`; not implementation or hosted evidence. [Stages and gates](stages.md) · [Source dependency graphs](dependencies.md) · [Retirement and portfolio](handoffs.md) · [Worker specs](../../worker-specs/README.md) · [Permissions](../../data-permissions/README.md) · [Runtime qualification](../../runtime/README.md).
+
+Reconciles the unchanged [backward draft](../backward/README.md) and [forward draft](../forward/draft.md) under the coordinator's Phase 9 analysis. Their historical pending-review wording is superseded by the accepted [backward review](/Users/asmith/repos/arustydev/skyaflaum/runs/20261209-deja-design/wave2/pande/phase-07-review-03.md) and [forward review](/Users/asmith/repos/arustydev/skyaflaum/runs/20261209-deja-design/wave2/pande/phase-08-review-02.md); the drafts themselves remain historical. This reconciliation remains subject to the workflow's subsequent gates.
+
+The 0.98.1 draft pin `211c7bc00c637f5fc8daccf447d0296a51f219f9` W-001–020 and committed 0.99.0 pin `61569b1e08e71372c37effd94f7e1f17da4140c4` AC-101–136/W-101–115 remain separate. Historical 0.96.4 is research only. Pin selection, hosted measurements, exact scopes and named owners are open. All proposed Wasm is Rust; stock server, installed flavor and supervised CPython runner are distinct Python boundaries.
+
+The serving hybrid owns metadata in stock FastAPI/MySQL. Native D1 is an isolated candidate and optional canary with separate ownership, durability and migration gates. An unavailable native capability does not block qualified hybrid release; there is no per-route fallback between authorities. Scheduler and portfolio adapters are deferred by default. Advance each feature through working, observed, refined, assured, secured, tuned and extended increments with scoped identity, isolation and durable receipts from the first slice.
