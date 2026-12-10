@@ -1,6 +1,6 @@
 # Pande Worker and companion specifications
 
-Phase 4 proposal based on reviewed seams at `543af680b5ea95ca169b2dc3e5b9e3402ae78c3a`; implementation, hosted evidence and independent Phase 4 review are pending. [Seams and source provenance](../initial-seams/README.md) · [Operation ownership](../initial-seams/operations.md) · [Platform gates](../initial-seams/platform.md) · [Contracts](contracts.md) · [Flows and state](flows.md) · [Data and permission inventories](../data-permissions/README.md).
+Phase 4 proposal based on reviewed seams at `543af680b5ea95ca169b2dc3e5b9e3402ae78c3a`; implementation, hosted evidence and independent Phase 4 review are pending. [Seams and source provenance](../initial-seams/README.md) · [Operation ownership](../initial-seams/operations.md) · [Platform gates](../initial-seams/platform.md) · [Contracts](contracts.md) · [Flows and state](flows.md) · [Data and permission inventories](../data-permissions/README.md) · [Runtime analysis](../runtime/README.md).
 
 | Role | Status and specification | Operations |
 | --- | --- | --- |

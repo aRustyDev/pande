@@ -1,0 +1,9 @@
+# Worker runtime analysis
+
+Phase 6 proposal at `8a2eab072b61d69d730281cbf7766f56c559a3d5`, based on the coordinator's Phase 6 plan and analysis. [Role and stage matrix](roles.md) · [Qualification and experiments](qualification.md) · [Worker specifications](../worker-specs/README.md) · [Data and permissions](../data-permissions/README.md). No runtime winner, hosted measurement or provider capability is asserted. All Wasm candidates use Rust. Decision owners, exact deployed interfaces and hosted evidence remain open.
+
+Compare A: JavaScript reference Worker, B: Rust compiled to Wasm with supported bindings, and C: thin JavaScript binding host with pure Rust/Wasm logic. For C, the host and module share the Worker's authority; the language boundary is not privilege isolation. A thin adapter must not introduce a second retry owner. Maintain stock FastAPI/MySQL and installed Python flavor for hybrid compatibility; supervised CPython Container or qualified external executor runs the pipeline separately. Their startup, memory, execution and billing are measured independently and must not be attributed to Worker language.
+
+Correctness and authorization precede performance selection: exact selected-oracle wire behavior, scoped denial, placeholder and natural/key replay, guarded transactions, admission receipts, durable occurrence delivery, stop/observation, immutable seal and recovery must match applicable contracts. Evaluate equivalent roles and placement, not an incomplete Rust implementation against a complete JS reference. If a binding or export is unsupported, record the affected role as blocked or use a bounded qualified adapter; retain independent hybrid operation.
+
+Preserve [source pins and separate acceptance/work namespaces](../initial-seams/README.md#provenance-and-compatibility). No source fixture is hosted performance evidence, and the 0.98.1 and 0.99.0 workload envelopes are not interchangeable. Exact pin selection is open.
