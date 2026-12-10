@@ -2,7 +2,7 @@
 
 [Index](README.md) · [Contracts](../worker-specs/contracts.md) · [Task graph](../tasks/graph.md) · [Roadmap](../roadmap/README.md).
 
-**Status and scope:** Accepted fences; scheduling conditional; backfill open. This is a reviewed-corpus design disposition, not human approval or proof of implementation. **Accountable role:** Lifecycle owner; unassigned. **Approval history:** Phase 12 candidate only; independent ADR review and human approval remain pending.
+**Status and scope:** Accepted fences; scheduling conditional; backfill open. This is a reviewed-corpus design disposition, not human approval or proof of implementation. **Accountable role:** Lifecycle owner; unassigned. **Approval history:** Independent [ADR design re-review](/Users/asmith/repos/arustydev/skyaflaum/runs/20261209-deja-design/wave2/pande/phase-12-review-02.md) passed revision `8aa3c0d34e94f00dbfc29121a5f18cd02e108e9f`; human approval and hosted qualification remain open.
 
 **Context:** Stock-authorized hybrid stop creates a durable retry obligation; distinct control and observation routes validate epoch/generation.
 
