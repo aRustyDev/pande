@@ -45,18 +45,25 @@ An unknown start outcome is not permission to repeat non-idempotent external eff
 
 ```mermaid
 flowchart TD
-  A[Stop or revoke] --> F[Fence new admission and publication]
+  A[Authorized stop or revoke] --> H[Selected authority validates caller and run]
+  H --> B[Control adapter retries durable obligation]
+  B --> F[DO control route fences admission and publication]
   F --> S[Signal runner gracefully then force if needed]
-  S --> O{Observed process exit?}
+  S --> O{Authorized observation and verified process exit?}
   O -->|no| R[Reconcile or quarantine]
   O -->|yes| T[Record eligible terminal outcome]
-  D[Schedule tick] --> V{Enabled and occurrence unadmitted?}
-  V -->|yes| L[Commit versioned occurrence]
-  V -->|no| K[Skip tick]
-  L --> N[Admit same occurrence once]
+  D[Schedule tick or relay restart] --> V{Occurrence state}
+  V -->|new and enabled| L[Commit pending occurrence and obligation]
+  V -->|pending| N[Retry same occurrence identity]
+  V -->|admitted| E[Return recorded receipt]
+  V -->|new and disabled| K[Skip tick]
+  L --> N
+  N --> C{DO durable receipt?}
+  C -->|yes| E
+  C -->|no| N
 ```
 
-Issued direct credentials can remain usable until TTL; server-side publication must still check the fence. A stopped run stays stopped while permitted active late-step writes follow the selected oracle; backfill policy is open.
+Hybrid FastAPI authorizes stop before its control adapter invokes the private control route; durable obligation storage and transport need qualification. Workflow and runner observations use a separate scoped route and matching epoch/generation and trigger exit reconciliation. Pending schedule obligations survive disabled ticks and restart until receipt. Issued direct credentials can remain usable until TTL; server-side publication must still check the fence. A stopped run stays stopped while permitted active late-step writes follow the selected oracle; backfill policy is open.
 
 ## Artifact, cache and logs
 
