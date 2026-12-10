@@ -27,7 +27,10 @@
 | M-NWRITE | M-NRUN, M-NREAD, T-ART | Native data owner | Scoped artifact/step completion, verified bytes, guarded publication and pin-specific late-step ordering. |
 | M-NLINEAGE | M-NWRITE | Lineage owner | After completion read outputs and cache lineage, preserving original artifact identity. |
 | M-NLOAD | M-NRELAY, M-NLINEAGE, T-STOP, T-LOG | Native performance owner | Hosted parity, contention and faults against separately recorded 0.98.1 and 0.99.0 workload envelopes. |
-| M-098-013 | M-NLOAD, M-NAUTH-098, M-HLOAD | Compatibility owner | Record 0.98.1 W-013 hosted hybrid and native prerequisite evidence by pin and environment. |
+| M-098-010 | M-NRUN, M-NAUTH-098 | Compatibility owner | 0.98.1 W-010 run identity only after W-009 pin-specific evidence. |
+| M-098-011 | M-098-010, M-NREAD | Compatibility owner | 0.98.1 W-011 early scoped reads after W-010. |
+| M-098-012 | M-098-010, M-098-011, T-ART, M-NWRITE | Compatibility owner | 0.98.1 W-012 completion after W-010/011/006. |
+| M-098-013 | M-NLOAD, M-098-012, T-GATE, M-HLOAD | Compatibility owner | Record 0.98.1 W-013 hosted hybrid and native prerequisite evidence by pin and environment. |
 | M-099-113 | M-NLOAD | Native performance owner | Record distinct 0.99.0 W-113 hosted native fault and contention evidence. |
 | M-NARCH | M-NWRITE, M-NRELAY | Recovery owner | Disposable archive seal/head/apply and interrupted apply recovery; experimental receipts only. |
 | R-HBOOT | — | Hybrid release operator | Fresh release environment, approvals, scoped self-service install and rollback inventory. |
@@ -38,7 +41,24 @@
 | R-NCONTROL | R-NSEAL, T-STOP | Lifecycle owner | Stop/revocation, epoch/credential fences and residual TTL; optional schedule enablement tests pending retry through disable/restart and skips new disabled ticks. |
 | R-NGC | R-NSEAL, R-NCONTROL | Data retention owner | Retention, quotas, race-safe orphan/multipart cleanup and allowed/denied delete readback. |
 | R-NCUT | R-NLOSS, R-NCONTROL, R-NGC | Canary owner | Disposable fenced import and verified reverse replay, identities, bytes, relations, receipts and work accounting; separate opt-in approval. |
-| R-098-PIN | M-098-013, R-NCUT | Compatibility owner | For 0.98.1 native cutover, verify W-014–018 source joins and pin-specific receipts; no 0.99.0 or hybrid gate. |
+| R-098-014 | M-098-012, M-098-013, R-NSEAL | Native recovery owner | 0.98.1 W-014 seal after W-012/013. |
+| R-098-015 | R-098-014, R-NLOSS | Recovery verifier | 0.98.1 W-015 loss drill after W-014. |
+| R-098-016 | T-STOP, R-098-014, R-NCONTROL | Lifecycle owner | 0.98.1 W-016 fencing after W-005/014. |
+| R-098-017 | R-098-014, R-098-016, R-NGC | Data retention owner | 0.98.1 W-017 retention after W-014/016. |
+| R-098-PIN | R-098-015, R-098-016, R-098-017, R-NCUT | Canary owner | 0.98.1 W-018 cutover only after W-015/016/017 and pin-specific evidence. |
+| R-099-115 | M-099-113, R-NCUT | Canary owner | 0.99.0 W-115 cutover only after W-113 evidence. |
+| R-098-019 | M-098-013, R-EXT-EXEC | Execution owner | Optional 0.98.1 W-019 executor study after W-013. |
+| R-098-020 | M-098-013, R-EXT-API | API owner | Optional 0.98.1 W-020 API study after W-013. |
+| RET-ORACLE | P-ORACLE | Compatibility owner | Reconcile and delete disposable oracle instances; verify deletion while retaining pinned harness and evidence. |
+| RET-HARNESS | T-GATE | Coordination owner | Retire synthetic launch bindings and fault hooks after hosted replacement, reconcile and verify absence. |
+| RET-PROBES | P-R2, P-D1, T-ART, M-NAUTH | Storage owner | After scoped replacements, reconcile and independently verify probe resources and grants removed. |
+| RET-RECEIPT | R-NSEAL | Native recovery owner | Retire experimental receipt path only after fenced migration and ledger verification; retain unresolved recovery access. |
+| RET-ROUTES | R-HRELEASE | Hybrid release owner | Retire hybrid old routes/images only after active-work and rollback obligations end; native routes require R-NCUT and its reversal gate. |
+| RET-EXEC | T-RUN | Execution owner | After equivalent qualified executor replacement and drained observed exit, revoke old grants and independently verify old executor absence. |
+| RET-ADAPTER | P-R2 | Artifact owner | After equivalent qualified S3/log adapter replacement, reconcile owed work and independently verify retired adapter and grants absent. |
+| RET-CLONES | M-NARCH | Recovery owner | After recovery evidence and holds permit, reconcile receipts and independently verify disposable restore clone deletion. |
+| RET-QUEUE | P-ADMIT | Coordination owner | If optional Queue/K2 is activated, after qualified replacement and no owed events, fence, drain and independently verify resource/binding removal. |
+| RET-PORTFOLIO | R-PORTFOLIO | Integration owner | If adapter is activated, after equivalent independently receipted replacement, drain/redrive backlog and verify grants and old adapter removed. |
 | R-PORTFOLIO | M-HLOAD | Integration owner | With independently qualified R2 Access, compute and Tenjin contracts: scoped run-to-model registration, independent receipts and retries; Catalog ingest/replay gates discovery. |
 | R-EXT-EXEC | M-NLOAD | Execution owner | Optional expanded executor feasibility and scoped decision, no bounded-release gate. |
 | R-EXT-API | M-NLOAD | API owner | Optional broader API/UI/integration feasibility and scoped decision, no bounded-release gate. |
@@ -47,4 +67,4 @@
 
 For each row the accountable role records a task-specific inventory before starting: stage state/backend, target resources and scopes, owner, pinned revisions/images, fixture IDs, credentials, budget and explicit allowed/denied checks. During that task it records its listed acceptance evidence plus relevant live attempts, original keys, intent/receipt, grants, objects, scratch, logs and fault injections; no broader stage claim follows a narrower result. Afterward it fences new submissions and timers, queries/replays ambiguous scoped identities, reconciles intent, receipt and attempt and observes exit. Hold unresolved work and recovery credentials; only after terminal reconciliation revoke/expire scoped grants, apply holds, remove that task’s proven disposable fixtures and independently read back each supported deletion. Record residual TTL and unobservable provider disposal. Preserve the pinned harness, inputs and redacted evidence. This is a required pre/during/post checklist for every task, with the actual resource names and receipts supplied at execution. [Retirement conditions](retirement.md) govern shared temporary resources.
 
-For a 0.98.1 native cutover, `R-098-PIN` is a mandatory additional pin-specific acceptance gate after `R-NCUT`; the 0.99.0 path uses `M-099-113` evidence before its W-115 claim. These conditional evidence gates do not gate independent hybrid release.
+For a 0.98.1 native cutover, `R-098-PIN` is the mandatory pin-specific approval gate; its prerequisites enforce W-010 through W-018 in source order. Generic tasks are reusable implementation evidence, not claims that pin-specific work has passed. The 0.99.0 W-115 claim requires `R-099-115`, whose prerequisites include `M-099-113`. These conditional evidence gates do not gate independent hybrid release.
