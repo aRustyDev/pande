@@ -10,10 +10,12 @@ flowchart LR
   E -->|hybrid workspace| H[Stock FastAPI]
   H --> M[(MySQL authority)]
   U -->|installed flavor after reservation| F[Python orchestrator flavor]
-  F -->|private scoped admission| C[Run DO]
+  F -->|authenticated HTTPS| I[Admission intake Worker]
+  I -->|validated private binding| C[Run DO]
   E -->|native workspace| N[Native Rust Worker]
   N --> D[(D1 authority and outbox)]
-  D -->|durable obligation relay| C
+  D -->|internal obligation| L[Native outbox relay]
+  L -->|private scoped binding| C
   C --> W[Workflow reconciliation]
   W --> P[Supervised CPython runner]
   P -->|attempt grant| T[(R2 attempt staging)]
@@ -23,7 +25,7 @@ flowchart LR
   B -->|version registration| N
 ```
 
-The flavor and native relay are alternative callers, not a shared transactional outbox. Only the selected workspace authority accepts writes. Publisher uses only its selected metadata endpoint. Native outage fails closed; stale MySQL is not a fallback. Runner staging credentials never grant canonical publication, archive or deployment privileges. Control-plane messages contain identities and small events rather than artifacts.
+The external flavor reaches an authenticated HTTPS intake, which validates caller, workspace and reserved run before invoking the private DO binding. The native relay is an internal caller of the private binding, not a public HTTPS flavor or a shared transactional outbox. Only the selected workspace authority accepts writes. Publisher uses only its selected metadata endpoint. Native outage fails closed; stale MySQL is not a fallback. Runner staging credentials never grant canonical publication, archive or deployment privileges. Control-plane messages contain identities and small events rather than artifacts.
 
 ## Reservation to artifact
 
@@ -31,7 +33,9 @@ The flavor and native relay are alternative callers, not a shared transactional 
 sequenceDiagram
   participant S as SDK
   participant A as Selected authority
-  participant F as Hybrid flavor or native relay
+  participant F as Hybrid Python flavor
+  participant I as HTTPS intake Worker
+  participant L as Native outbox relay
   participant C as Run DO
   participant W as Workflow
   participant P as Python runner
@@ -42,11 +46,16 @@ sequenceDiagram
   A-->>S: run and created flag
   alt Hybrid
     S->>F: invoke installed flavor after reservation
+    F->>I: authenticated HTTPS admission request
+    I->>A: validate workspace and reserved run
+    I->>C: private binding with scoped identity and digest
+    C-->>I: durable receipt and attempt identity
+    I-->>F: admission receipt
   else Native launch promise
-    A->>F: relay atomic outbox obligation
+    A->>L: relay atomic outbox obligation
+    L->>C: private binding with scoped identity and digest
+    C-->>L: durable receipt and attempt identity
   end
-  F->>C: scoped run ID and command digest
-  C-->>F: durable receipt and attempt identity
   C->>W: deterministic workflow ID
   W->>P: start or reconcile pinned attempt
   P->>T: upload attempt-scoped staging bytes
