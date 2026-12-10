@@ -1,6 +1,6 @@
 # Pande initial seams
 
-Status: Phase 3 proposed revision, not an implementation or hosted qualification. Phase 1 baseline `ce0bf8971d87f3bb8de84338493bda98dde4206a`; Phase 2 analysis baseline `52812c88514563a9b3edf74d0a8965bcb87154eb`. [Operation inventory](operations.md) · [Architecture and flows](architecture.md) · [Platform dispositions](platform.md). Independent Phase 3 review remains pending.
+Status: Phase 3 proposed revision, not an implementation or hosted qualification. Phase 1 baseline `ce0bf8971d87f3bb8de84338493bda98dde4206a`; Phase 2 analysis baseline `52812c88514563a9b3edf74d0a8965bcb87154eb`. [Operation inventory](operations.md) · [Architecture and flows](architecture.md) · [Platform dispositions](platform.md) · [Worker specifications](../worker-specs/README.md). Independent Phase 3 review remains pending.
 
 ## Provenance and compatibility
 
