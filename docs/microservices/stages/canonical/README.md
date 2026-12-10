@@ -1,6 +1,6 @@
 # Reconciled Pande stage plan
 
-Phase 9 proposed canonical plan at `dd85cc0b10884696367cb44920cd279dc257a17d`; not implementation or hosted evidence. [Stages and gates](stages.md) · [Source dependency graphs](dependencies.md) · [Retirement and portfolio](handoffs.md) · [Worker specs](../../worker-specs/README.md) · [Permissions](../../data-permissions/README.md) · [Runtime qualification](../../runtime/README.md).
+Phase 9 proposed canonical plan at `dd85cc0b10884696367cb44920cd279dc257a17d`; not implementation or hosted evidence. [Stages and gates](stages.md) · [Source dependency graphs](dependencies.md) · [Retirement and portfolio](handoffs.md) · [Task set](../../tasks/README.md) · [Worker specs](../../worker-specs/README.md) · [Permissions](../../data-permissions/README.md) · [Runtime qualification](../../runtime/README.md).
 
 Reconciles the unchanged [backward draft](../backward/README.md) and [forward draft](../forward/draft.md) under the coordinator's Phase 9 analysis. Their historical pending-review wording is superseded by the accepted [backward review](/Users/asmith/repos/arustydev/skyaflaum/runs/20261209-deja-design/wave2/pande/phase-07-review-03.md) and [forward review](/Users/asmith/repos/arustydev/skyaflaum/runs/20261209-deja-design/wave2/pande/phase-08-review-02.md); the drafts themselves remain historical. This reconciliation remains subject to the workflow's subsequent gates.
 

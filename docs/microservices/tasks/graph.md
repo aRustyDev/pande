@@ -1,0 +1,50 @@
+# Pande delivery task graph
+
+[Index](README.md) · [Coverage](coverage.md) · [Retirement](retirement.md) · [Source DAGs](../stages/canonical/dependencies.md). All acceptance is prospective. One accountable role per task is shown; every role is unassigned until execution. Edges are direct; evidence must identify candidate, pin, environment and scope.
+
+| ID | Direct prerequisites | Accountable role | Observable acceptance |
+| --- | --- | --- | --- |
+| P-BOOT | — | Stage operator | Fresh synthetic scopes, state, identities, inventory; allow/deny and cleanup readback. |
+| P-ORACLE | P-BOOT | Compatibility owner | Separate pinned 0.98.1 and 0.99.0 two-step SDK/server/MySQL transcripts, IDs, bytes and terminal results. |
+| P-ADMIT | P-ORACLE | Coordination owner | Synthetic scoped intake/DO yields one durable receipt after lost reply/restart; foreign scope and changed digest have no effects. |
+| P-R2 | P-ORACLE | Storage owner | Hosted pinned S3, byte digest, grant and multipart/finalization evidence; proven scoped alternative or hold on failure. |
+| P-D1 | P-BOOT | Native data owner | Independent hosted guard loss and constraint fault suppress dependent effects, full rollback and causal readback; no parity claim. |
+| T-BOOT | — | Hybrid operator | Fresh hybrid state, credentials, image, bindings and rollback inventory. |
+| T-STACK | T-BOOT, P-ORACLE, P-ADMIT | Hybrid API owner | Clean stock authority/flavor; HTTPS intake validates caller/workspace/reserved run before private DO binding. |
+| T-RUN | T-STACK, P-R2 | Execution owner | Hosted static run with distinct DO receipt, Workflow, pinned CPU backend, readiness and observed exit. |
+| T-STOP | T-RUN | Lifecycle owner | Durable hybrid control store/transport replay to DO receipt, separately scoped observation, missing callback and stop races; stale generations denied. |
+| T-ART | T-RUN | Artifact owner | Attempt staging, independent create-only seal, registration before attachment, matching bytes and real reused cache lineage. |
+| T-LOG | T-RUN, T-STOP | Logs owner | Authorized complete logs and killed-run incomplete prefix, redacted telemetry and foreign denial. |
+| T-GATE | T-STOP, T-ART, T-LOG | Hybrid release owner | Two real pinned runs, cache and scoped CLI/dashboard reads with all hosted lifecycle/data evidence. |
+| M-HBOOT | — | Hybrid operator | Independent hosted hybrid pilot state, identities and self-service bootstrap. |
+| M-HLOAD | M-HBOOT, T-GATE | Hybrid performance owner | Approved hybrid workload: tail latency, cost, alarms, denials and process receipts. |
+| M-NBOOT | — | Native operator | Disposable native workspace, distinct scopes, schema owner and rollback inventory. |
+| M-NAUTH | M-NBOOT, P-D1, P-ORACLE, T-STACK | Native API owner | Isolated SDK discovery, auth, routes and whole-workspace selection, no stale fallback. |
+| M-NAUTH-098 | M-NAUTH, T-GATE | Compatibility owner | 0.98.1 W-009 qualification includes W-008 hybrid evidence; no additional edge for 0.99.0. |
+| M-NRUN | M-NAUTH | Native data owner | Guarded snapshot/run adoption, UUID, created flag, separate index, natural and same-key replay, digest conflict. |
+| M-NREAD | M-NRUN | Native API owner | Scoped list/detail and empty steps, denied tenant and causal read. |
+| M-NRELAY | M-NRUN, T-RUN | Coordination owner | Promised launch atomically records outbox and result; relay retries same identity until DO receipt with no lost obligation or duplicate start. |
+| M-NWRITE | M-NRUN, M-NREAD, T-ART | Native data owner | Scoped artifact/step completion, verified bytes, guarded publication and pin-specific late-step ordering. |
+| M-NLINEAGE | M-NWRITE | Lineage owner | After completion read outputs and cache lineage, preserving original artifact identity. |
+| M-NLOAD | M-NRELAY, M-NLINEAGE, T-STOP, T-LOG | Native performance owner | Hosted parity, contention and faults against separately recorded 0.98.1 and 0.99.0 workload envelopes. |
+| M-098-013 | M-NLOAD, M-NAUTH-098, M-HLOAD | Compatibility owner | Record 0.98.1 W-013 hosted hybrid and native prerequisite evidence by pin and environment. |
+| M-099-113 | M-NLOAD | Native performance owner | Record distinct 0.99.0 W-113 hosted native fault and contention evidence. |
+| M-NARCH | M-NWRITE, M-NRELAY | Recovery owner | Disposable archive seal/head/apply and interrupted apply recovery; experimental receipts only. |
+| R-HBOOT | — | Hybrid release operator | Fresh release environment, approvals, scoped self-service install and rollback inventory. |
+| R-HRELEASE | R-HBOOT, T-GATE, M-HLOAD | Hybrid release owner | Independent clean install, rotation, alarms, MySQL backup/failover and mixed-version active-work rollback. |
+| R-NBOOT | — | Native recovery operator | Fresh isolated canary/recovery, archive, receipt access and approved fence/reversal plan. |
+| R-NSEAL | R-NBOOT, M-NARCH, M-NLOAD | Native recovery owner | Fenced migration of keys/receipts/outbox/attempts/tombstones; seal/head/apply before success or dispatch; hold ambiguity. |
+| R-NLOSS | R-NSEAL | Recovery verifier | Active D1 loss drill with surviving archive/bytes and independent receipts: proposed zero acknowledged loss and 60-minute boundary. |
+| R-NCONTROL | R-NSEAL, T-STOP | Lifecycle owner | Stop/revocation, epoch/credential fences and residual TTL; optional schedule enablement tests pending retry through disable/restart and skips new disabled ticks. |
+| R-NGC | R-NSEAL, R-NCONTROL | Data retention owner | Retention, quotas, race-safe orphan/multipart cleanup and allowed/denied delete readback. |
+| R-NCUT | R-NLOSS, R-NCONTROL, R-NGC | Canary owner | Disposable fenced import and verified reverse replay, identities, bytes, relations, receipts and work accounting; separate opt-in approval. |
+| R-098-PIN | M-098-013, R-NCUT | Compatibility owner | For 0.98.1 native cutover, verify W-014–018 source joins and pin-specific receipts; no 0.99.0 or hybrid gate. |
+| R-PORTFOLIO | M-HLOAD | Integration owner | With independently qualified R2 Access, compute and Tenjin contracts: scoped run-to-model registration, independent receipts and retries; Catalog ingest/replay gates discovery. |
+| R-EXT-EXEC | M-NLOAD | Execution owner | Optional expanded executor feasibility and scoped decision, no bounded-release gate. |
+| R-EXT-API | M-NLOAD | API owner | Optional broader API/UI/integration feasibility and scoped decision, no bounded-release gate. |
+
+## Per-task execution and cleanup
+
+For each row the accountable role records a task-specific inventory before starting: stage state/backend, target resources and scopes, owner, pinned revisions/images, fixture IDs, credentials, budget and explicit allowed/denied checks. During that task it records its listed acceptance evidence plus relevant live attempts, original keys, intent/receipt, grants, objects, scratch, logs and fault injections; no broader stage claim follows a narrower result. Afterward it fences new submissions and timers, queries/replays ambiguous scoped identities, reconciles intent, receipt and attempt and observes exit. Hold unresolved work and recovery credentials; only after terminal reconciliation revoke/expire scoped grants, apply holds, remove that task’s proven disposable fixtures and independently read back each supported deletion. Record residual TTL and unobservable provider disposal. Preserve the pinned harness, inputs and redacted evidence. This is a required pre/during/post checklist for every task, with the actual resource names and receipts supplied at execution. [Retirement conditions](retirement.md) govern shared temporary resources.
+
+For a 0.98.1 native cutover, `R-098-PIN` is a mandatory additional pin-specific acceptance gate after `R-NCUT`; the 0.99.0 path uses `M-099-113` evidence before its W-115 claim. These conditional evidence gates do not gate independent hybrid release.
