@@ -1,0 +1,11 @@
+# Edge and admission intake Workers
+
+[Index](README.md) · [Contracts](contracts.md) · [Flows](flows.md). Proposed separate Rust/Wasm Workers; embedding requires equivalent isolation and workspace fencing.
+
+## Edge/API
+
+Public HTTPS receives SDK/dashboard discovery, login, project/stack, snapshot, run, read and stop requests under the selected oracle wire version. Authenticate and resolve trusted workspace once; route the entire workspace to stock FastAPI/MySQL for hybrid or native authority via private service binding. Preserve captured status, redirect, body and scope semantics. Edge owns routing configuration, not metadata; an operator changes the selected epoch only after the recovery fence. Deny expired/foreign callers without disclosure or mutation; authority unavailability fails closed, never falls back per route. Request correlation IDs are not authorization or idempotency keys. No success is acknowledged beyond the selected authority's reply. Record redacted route, owner epoch, result and latency; recover by restoring configuration and reconciling already acknowledged writes. Deploy after selected authority and scoped secrets/bindings; smoke both authorized and denied paths. Cleanup removes test routes and credentials with readback. Owner, schema, dashboard closure and actual credentials remain open.
+
+## Hybrid admission intake
+
+External installed Python flavor invokes reachable authenticated HTTPS after stock reservation; it cannot invoke a private DO binding. Intake validates caller, workspace and reserved run with the hybrid authority, validates proposed versioned admission fields and invokes the Run DO over a scoped private binding. It owns no run or admission state; the DO's durable receipt is the admission acknowledgement. A mismatch, foreign caller or unreserved run is denied without effects; lost response is retried with the same key and digest. The native outbox relay is internal and separate. Log redacted decision and receipt ID; reconcile uncertain responses through the DO. Provision after hybrid server and DO; give flavor only intake credentials, rotate and revoke them, run positive/negative and lost-reply probes, then delete test credentials and check binding and grant cleanup. Exact identity and validation protocol and owners are open.
