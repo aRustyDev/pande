@@ -1,26 +1,29 @@
 # Architecture and flows
 
-[Index](README.md) · [Operations](operations.md). Diagrams show proposed ownership, not deployed resources. External runner remains a qualified alternative to Containers.
+[Index](README.md) · [Operations](operations.md) · [Platform dispositions](platform.md). Diagrams show proposed ownership, not deployed resources. External runner remains a qualified alternative to Containers.
 
 ## Workspace deployment boundary
 
 ```mermaid
 flowchart LR
-  U[SDK and dashboard] -->|HTTPS scoped identity| E[Edge Rust Worker]
+  U[SDK and dashboard] -->|scoped HTTPS| E[Edge Rust Worker]
   E -->|hybrid workspace| H[Stock FastAPI]
   H --> M[(MySQL authority)]
+  U -->|installed flavor after reservation| F[Python orchestrator flavor]
+  F -->|private scoped admission| C[Run DO]
   E -->|native workspace| N[Native Rust Worker]
-  N --> D[(D1 authority)]
-  H -->|private dispatch| C[Run DO]
-  N -->|durable outbox relay| C
+  N --> D[(D1 authority and outbox)]
+  D -->|durable obligation relay| C
   C --> W[Workflow reconciliation]
   W --> P[Supervised CPython runner]
-  P --> R[(R2 staging and sealed bytes)]
-  P -->|scoped metadata| H
-  P -->|scoped metadata| N
+  P -->|attempt grant| T[(R2 attempt staging)]
+  T -->|verify digest and size| B[Privileged publisher]
+  B -->|create-only seal| R[(R2 canonical bytes)]
+  B -->|version registration| H
+  B -->|version registration| N
 ```
 
-Only the workspace-selected authority accepts writes; paths to both metadata services depict alternative deployments. The runner uses only its selected scoped endpoint. A native outage fails closed; stale MySQL is not a fallback. DO and Workflow exchange identities and small events, not artifact payloads.
+The flavor and native relay are alternative callers, not a shared transactional outbox. Only the selected workspace authority accepts writes. Publisher uses only its selected metadata endpoint. Native outage fails closed; stale MySQL is not a fallback. Runner staging credentials never grant canonical publication, archive or deployment privileges. Control-plane messages contain identities and small events rather than artifacts.
 
 ## Reservation to artifact
 
@@ -28,35 +31,43 @@ Only the workspace-selected authority accepts writes; paths to both metadata ser
 sequenceDiagram
   participant S as SDK
   participant A as Selected authority
-  participant O as Outbox or hybrid caller
+  participant F as Hybrid flavor or native relay
   participant C as Run DO
   participant W as Workflow
   participant P as Python runner
-  participant R as R2
+  participant T as R2 staging
+  participant B as Publisher
+  participant R as R2 canonical
   S->>A: snapshot and reserve scoped run
   A-->>S: run and created flag
-  A->>O: durable launch obligation when promised
-  O->>C: run ID and command digest
-  C-->>O: durable receipt and attempt identity
+  alt Hybrid
+    S->>F: invoke installed flavor after reservation
+  else Native launch promise
+    A->>F: relay atomic outbox obligation
+  end
+  F->>C: scoped run ID and command digest
+  C-->>F: durable receipt and attempt identity
   C->>W: deterministic workflow ID
   W->>P: start or reconcile pinned attempt
-  P->>R: upload attempt staging bytes
-  P->>A: register artifact versions
-  A->>R: verify digest and publisher seal
+  P->>T: upload attempt-scoped staging bytes
+  P->>B: request publication for active attempt
+  B->>T: verify size and digest
+  B->>R: create-only immutable canonical seal
+  B->>A: register artifact versions
   P->>A: complete step with output IDs
   W->>A: reconcile terminal state
-  S->>A: read run, lineage and bytes
+  S->>A: read run and lineage
 ```
 
-The diagram is a target contract; exact order and acknowledgements must be qualified against the selected oracle. Lost replies replay the same identity; mismatched digests conflict. Verification and sealing precede successful output publication; active late-step semantics remain oracle-specific. Stale attempts are fenced. Reconciliation does not equate callback receipt with job completion.
+Each boundary needs interruption and replay tests. Registration precedes successful step output links and run advancement, and the publisher seal precedes registration. Actual wire behavior must be qualified against the selected oracle, including preserved cache IDs and permitted active late-step writes. Stale attempts are fenced. Receipt, Workflow creation, process start and terminal state are distinct promises; callbacks are observations, not proof of process exit.
 
 ## Native recovery and cutover
 
 ```mermaid
 flowchart LR
-  S[Source authority] -->|freeze writers and drain| X[Export and verify]
-  X --> J[Independent replay-complete archive]
-  J -->|conditional head and replay| D[D1 apply]
+  S[Source authority] -->|freeze writers timers tokens and drain| X[Export and verify]
+  X --> J[Independent replay-complete seal]
+  J -->|conditional head then apply| D[D1 apply]
   R[(Surviving artifact bytes)] --> V[Verify receipts and relationships]
   D --> V
   V -->|fenced epoch switch| N[Native workspace]
@@ -65,6 +76,4 @@ flowchart LR
   B -->|no| Q[Hold workspace]
 ```
 
-Recovery claims apply only to the qualified failure model where the independent archive and required bytes survive. Hybrid backup and rollback are separately qualified. A sealed journal entry whose D1 apply fails must reconcile before affected reads and writes reopen; a receipt requires both applied state and recoverable record.
-
-Provider behavior and limits require dated qualification: [Workflows rules](https://developers.cloudflare.com/workflows/build/rules-of-workflows/), [Queues delivery](https://developers.cloudflare.com/queues/reference/delivery-guarantees/), [Containers limits](https://developers.cloudflare.com/containers/platform/limits/), [R2 temporary credentials](https://developers.cloudflare.com/r2/api/s3/temporary-credentials/).
+Recovery claims apply only to the qualified failure model where the independent archive and required bytes survive. Hybrid backup and rollback are separately qualified. A sealed journal entry whose D1 apply fails must reconcile before affected reads and writes reopen; a native production receipt requires both applied state and recoverable record.
