@@ -6,7 +6,7 @@
 
 **Context:** Runner stages under attempt grant; publisher checks lease, size and digest and creates canonical bytes before version registration and output links. Cache preserves original IDs.
 
-**Decision, alternatives and rationale:** Compare stock S3, scoped adapter and mediated I/O. Qualify final signed CompleteMultipartUpload with If-None-Match: *; initiation condition alone is insufficient. Archive-head CAS is distinct.
+**Decision, alternatives and rationale:** For the 0.99.0 track, [P-R2](../tasks/graph.md) tests the stock S3 flavor first; only if it fails a required operation qualify an isolated scoped adapter or mediated I/O. Keep the adapter until equivalent replacement passes, then retire it through [RET-ADAPTER](../tasks/retirement.md). Qualify final signed CompleteMultipartUpload with If-None-Match: *; initiation condition alone is insufficient. Archive-head CAS is distinct.
 
 **Consequences:** Product log offsets/final or incomplete marker are separate from redacted telemetry. Conditional 412 aborts upload; 409 may leave it live. Lost reply requires same upload ID/parts/condition and writer-ID/byte reconciliation; early HEAD 404 or ETag alone is inconclusive.
 

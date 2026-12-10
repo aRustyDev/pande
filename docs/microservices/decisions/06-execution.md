@@ -6,9 +6,9 @@
 
 **Context:** Stock FastAPI, external flavor and supervised CPython are distinct. ZenML owns step retry, cache and materialization; Workflow retries dispatch/reconciliation only.
 
-**Decision, alternatives and rationale:** Compare JS, Rust/Wasm and thin JS host with equivalent scope; reuse Rust tooling/fixtures if pin gates pass, otherwise record implementation choice. Compare explicit DO Container policy and qualified external CPU.
+**Decision, alternatives and rationale:** Compare JS, Rust/Wasm and thin JS host with equivalent scope; for the committed 0.99.0 track first qualify reuse of existing Rust tooling and fixtures against that pin. If reuse fails, the PoC review selects one implementation and records its rationale; D1 contracts and fixtures remain language-independent. Compare explicit DO Container policy and qualified external CPU.
 
-**Consequences:** Earlier fixed/default scheduling comparisons are historical; provider marks default deprecated and DO policy public beta. Policy changes may require replacement and drained attempts. Python process costs remain separate.
+**Consequences:** Earlier fixed/default scheduling comparisons are historical; provider marks default deprecated and DO policy public beta. A Container application’s scheduling policy is immutable: changing it requires a replacement application. Fence new attempts, drain and observe process exit before deleting the old application; deleting it deletes its instances. Retain recovery access and old resources while outcomes remain ambiguous. Python process costs remain separate.
 
 **Affected contracts, stages and tasks:** See linked contracts and roadmap; relevant tasks P-ORACLE, T-RUN, T-STOP, M-HLOAD, M-NLOAD, RET-EXEC. PoC, Prototype, MVP and Production are affected where those tasks apply; no stage inherits broader evidence from another.
 
