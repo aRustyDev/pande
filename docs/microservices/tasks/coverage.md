@@ -26,3 +26,8 @@
 | Portfolio adapters | D; open R-PORTFOLIO | D; open R-PORTFOLIO | D or isolated external contract experiment | D until independent gates and R-PORTFOLIO pass; Catalog replay separately required |
 
 For all E rows the task receipt must identify host, stage, binding, authorization and relevant scope; no unverified embedding is asserted. For all D rows the owning stage operator verifies absent routes/bindings/grants before opening the named gate.
+
+<!-- OBS-v1 -->
+## Worker observability acceptance
+
+Use the existing coverage matrix for hybrid and native eligibility. Separate operational signals from user-facing logs and experiment data. Correlate workspace-scoped run and attempt references across Worker, Workflow and runner. Keep T-GATE and M-HBOOT → M-HLOAD before R-PORTFOLIO. Independently qualify R2, compute and Tenjin. See [Pande OBS-v1](../observability.md#task-observe).

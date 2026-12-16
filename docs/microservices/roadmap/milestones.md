@@ -22,3 +22,8 @@ For 0.99.0, `M-099-113` requires `M-NLOAD`; `R-099-115` joins it with `R-NCUT`, 
 ## Progressive loops
 
 Hybrid: working `T-RUN` → observed `T-LOG` → refined `T-ART`/`T-STOP` → assured `T-GATE` → secured scoped denial and revocation within applicable tasks → fine-tuned `M-HLOAD` → extended optional `R-PORTFOLIO`. Native: working `M-NRUN` → observed `M-NREAD` → refined `M-NRELAY`/`M-NWRITE` → assured `M-NLINEAGE` and fault evidence → secured tenant/epoch fences throughout → fine-tuned `M-NLOAD` → extended optional `R-NCUT` and selected pin gate. These labels describe outcomes; actual execution follows the reviewed direct edges. Identity, isolation and durable receipts are minimum first-slice requirements.
+
+<!-- OBS-v1 -->
+## Worker observability acceptance
+
+Require the Observed checkpoint for each working slice before refinement and at each stage exit. Schedule isolated hosted observation at first deployment and by Prototype exit for serving Workers. Keep pilot and release gates separate. See [Pande OBS-v1](../observability.md#task-observe).
