@@ -18,3 +18,8 @@ Source decisions are inline in the [committed 0.99.0 engineering plan](../../../
 - [Portfolio integrations](12-portfolio.md) — Conditional.
 
 Provider references: [Container scheduling](https://developers.cloudflare.com/containers/configuration/scheduling-policy/) · [R2 conditional operations](https://developers.cloudflare.com/r2/api/s3/conditional-operations/). Provider behavior, limits and account capabilities require hosted qualification; no Support ticket is part of this workflow.
+
+<!-- OBS-v1 -->
+## Worker observability acceptance
+
+OBS-v1 is the portfolio development requirement. Retain stronger service-specific restrictions. Any prohibited signal needs a reviewed alternative with an owner, test receipt and review trigger. Existing proposed sink and release decisions keep their status. See [Pande OBS-v1](../observability.md#dec-obs-v1).

@@ -38,3 +38,8 @@
 | Publisher registers version; cleanup deletes orphans | Distinct publisher and cleanup identities; publisher checks active lease and digest, cleanup checks expiry, reachability and lease; scope/issuer/expiry open. | Test canonical create-only and registration ordering, deny stale publisher and live/referenced cleanup; retain metadata and bytes coherently. |
 | Recovery operator changes authority epoch | Explicitly authorized workspace and recovery scope; separate from normal runtime; issuer and approval owner open. | Require frozen writers and verified archive, bytes and D1 apply; deny old epoch and reverse after receipts without validated replay. |
 | Portfolio producers/consumers | R2 Access grant, qualified compute, Tenjin and Catalog each require separately issued scoped identities, versioned IDs, independently owned receipts and replay/retention agreements. Owners and credential mechanics open. | Test allowed tenant and reject foreign scope, duplicates and downstream outage without undoing Pande receipt; revoke independently. Local hybrid remains usable without them. |
+
+<!-- OBS-v1 -->
+## Worker observability acceptance
+
+Inventory the deployer, scoped observer, independent reviewer and sink custodian. Test intended query access and foreign denial, record sampling and retention, then restore grants and verify disposal. See [Pande OBS-v1](../observability.md#task-observe).
